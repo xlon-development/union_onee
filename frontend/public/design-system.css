@@ -1,0 +1,31 @@
+/*
+ * Design System - Main Entry Point
+ * Based on shadcn/ui with Geist font family
+ *
+ * Usage:
+ * @import 'design-system/index.css';
+ *
+ * Or link in HTML:
+ * <link rel="stylesheet" href="design-system/index.css">
+ */
+
+/* Core Variables & Theme */
+@import './css/variables.css';
+
+/* Color Tokens */
+@import './tokens/colors.css';
+
+/* Typography */
+@import './css/typography.css';
+
+/* Utility Classes */
+@import './css/utilities.css';
+
+/* Base Component Styles */
+@import './components/base.css';
+
+/* Advanced Components */
+@import './components/advanced.css';
+
+/* Enterprise Components */
+@import './components/enterprise.css';

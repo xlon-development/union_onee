@@ -1,0 +1,143 @@
+version: '3.9'
+
+services:
+  # ══════════════════════════════════════════════════════════════════════════
+  # Banco de Dados Principal - PostgreSQL 16
+  # ══════════════════════════════════════════════════════════════════════════
+  postgres:
+    image: postgres:16-alpine
+    container_name: onee-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-onee_dev}
+      POSTGRES_USER: ${DB_USER:-onee_admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-onee_dev_2026_secure}
+      POSTGRES_INITDB_ARGS: '--encoding=UTF-8'
+    ports:
+      - '5452:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER:-onee_admin} -d ${DB_NAME:-onee_dev}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - onee-network
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # Cache, Sessoes e Filas - Redis 7
+  # ══════════════════════════════════════════════════════════════════════════
+  redis:
+    image: redis:7-alpine
+    container_name: onee-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD:-onee_redis_2026_secure}
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+      --appendonly yes
+      --appendfsync everysec
+      --save 60 1000
+      --loglevel notice
+    ports:
+      - '6399:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', '${REDIS_PASSWORD:-onee_redis_2026_secure}', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - onee-network
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: '1.0'
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # Object Storage - MinIO (S3-compatible)
+  # ══════════════════════════════════════════════════════════════════════════
+  minio:
+    image: minio/minio:latest
+    container_name: onee-minio
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-onee_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-onee_minio_2026_secure}
+    ports:
+      - '9020:9000'
+      - '9021:9001'
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - onee-network
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # Monitoramento - Prometheus
+  # ══════════════════════════════════════════════════════════════════════════
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: onee-prometheus
+    restart: unless-stopped
+    ports:
+      - '9110:9090'
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
+    networks:
+      - onee-network
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # Dashboards - Grafana
+  # ══════════════════════════════════════════════════════════════════════════
+  grafana:
+    image: grafana/grafana:latest
+    container_name: onee-grafana
+    restart: unless-stopped
+    ports:
+      - '3022:3000'
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - onee-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  minio_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  onee-network:
+    driver: bridge

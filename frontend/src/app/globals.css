@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Geist font */
+@import url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-sans/style.css');
+@import url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-mono/style.css');
+
+/* Design system styles are included via public folder or copied directly */
+/* Copy design-system/index.css to public/design-system.css for production */
+
+:root {
+  /* ONEE Official Colors */
+  --onee-primary: #abc918;
+  --onee-secondary: #219bd7;
+  --onee-accent: #d6101e;
+  --onee-dark-blue: #085b8e;
+  --onee-yellow: #f6ca21;
+
+  --foreground: 222.2 84% 4.9%;
+  --background: 0 0% 100%;
+
+  /* Design System Colors */
+  --primary: 74 88% 44%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 199 74% 49%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 355 87% 45%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --border: 220 13% 91%;
+  --success: 142 71% 45%;
+  --destructive: 0 84% 60%;
+}
+
+.dark {
+  --foreground: 210 40% 98%;
+  --background: 222.2 84% 4.9%;
+  --card: 222.2 84% 8%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 19% 27%;
+  --muted: 217 19% 17%;
+  --muted-foreground: 215 20% 65%;
+}
+
+body {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(220, 14%, 96%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220, 9%, 76%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220, 9%, 66%);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid hsl(276, 100%, 44%);
+  outline-offset: 2px;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* ============================================
+   ONEE Button Styles
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  height: 2rem;
+}
+
+.btn-md {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  height: 2.5rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  height: 3rem;
+}
+
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+/* Variants */
+.btn-primary {
+  background: var(--onee-primary);
+  color: #000;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--onee-secondary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--onee-secondary);
+  color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--onee-dark-blue);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--onee-primary) 0%, var(--onee-secondary) 100%);
+  color: #fff;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--muted-foreground));
+}
+
+.btn-ghost {
+  background: transparent;
+  color: hsl(var(--foreground));
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: hsl(var(--muted));
+}
+
+.btn-destructive {
+  background: var(--onee-accent);
+  color: #fff;
+}
+
+.btn-destructive:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-success {
+  background: hsl(var(--success));
+  color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* ============================================
+   Card Styles
+   ============================================ */
+
+.card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+}
+
+/* ============================================
+   Input Styles
+   ============================================ */
+
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--onee-primary);
+  box-shadow: 0 0 0 3px rgba(171, 201, 24, 0.2);
+}
+
+.input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* ============================================
+   Alert Styles
+   ============================================ */
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert-destructive {
+  background: rgba(214, 16, 30, 0.1);
+  color: var(--onee-accent);
+  border: 1px solid var(--onee-accent);
+}
+
+/* ============================================
+   Spinner
+   ============================================ */
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid hsl(var(--muted));
+  border-top-color: var(--onee-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-lg {
+  width: 3rem;
+  height: 3rem;
+  border-width: 3px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Gradient Utilities
+   ============================================ */
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--onee-primary) 0%, var(--onee-secondary) 100%);
+}
+
+.text-primary {
+  color: var(--onee-primary);
+}
+
+.text-accent {
+  color: var(--onee-secondary);
+}
+
+.text-success {
+  color: hsl(var(--success));
+}
+
+.text-muted-foreground {
+  color: hsl(var(--muted-foreground));
+}
+
+.bg-muted {
+  background: hsl(var(--muted));
+}
+
+.bg-card {
+  background: hsl(var(--card));
+}
+
+.border-border {
+  border-color: hsl(var(--border));
+}
+
+/* Color utilities for stats */
+.bg-primary-100 { background: rgba(171, 201, 24, 0.15); }
+.bg-primary-50 { background: rgba(171, 201, 24, 0.08); }
+.bg-accent-100 { background: rgba(33, 155, 215, 0.15); }
+.bg-accent-50 { background: rgba(33, 155, 215, 0.08); }
+.bg-success-100 { background: rgba(34, 197, 94, 0.15); }
+.bg-success-50 { background: rgba(34, 197, 94, 0.08); }
+.bg-purple-100 { background: rgba(147, 51, 234, 0.15); }
+.bg-purple-50 { background: rgba(147, 51, 234, 0.08); }
+
+.text-purple-600 { color: rgb(147, 51, 234); }
+
+/* Toggle/Checkbox */
+.toggle {
+  width: 2.5rem;
+  height: 1.25rem;
+  appearance: none;
+  background: hsl(var(--muted));
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  background: white;
+  border-radius: 50%;
+  top: 0.125rem;
+  left: 0.125rem;
+  transition: transform 0.2s;
+}
+
+.toggle:checked {
+  background: var(--onee-primary);
+}
+
+.toggle:checked::after {
+  transform: translateX(1.25rem);
+}
+
+.checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--onee-primary);
+}
